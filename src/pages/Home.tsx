@@ -455,6 +455,7 @@ export default function Home() {
                   <img
                     src="/images/collection-new-arrivals.jpg"
                     alt="New Arrivals Natural Rattan Chair"
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                 </div>
@@ -475,6 +476,7 @@ export default function Home() {
                   <img
                     src="/images/collection-minimalist.jpg"
                     alt="Minimalist Design White Display Shelving"
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                 </div>
@@ -495,6 +497,7 @@ export default function Home() {
                   <img
                     src="/images/collection-special-offers.jpg"
                     alt="Special Offers Warm Velvet Pouf"
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition duration-500"
                   />
                 </div>
