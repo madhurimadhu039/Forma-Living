@@ -177,7 +177,7 @@ export function Layout() {
             {/* Wishlist Link (Desktop only; accessible via bottom bar on mobile) */}
             <Link
               to="/wishlist"
-              aria-label="Wishlist"
+              aria-label={`Wishlist (${totalWishCount} ${totalWishCount === 1 ? 'item' : 'items'})`}
               className={`hidden md:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E7DFD5] bg-white items-center justify-center text-[#2B231D] hover:bg-[#FCEEE2] hover:border-[#BD6024]/40 transition relative shadow-2xs ${
                 isActive('/wishlist') ? 'bg-[#FCEEE2] border-[#BD6024]/60 text-[#BD6024]' : ''
               }`}
@@ -195,7 +195,7 @@ export function Layout() {
             {/* Cart Button (Desktop only; accessible via bottom bar on mobile) */}
             <Link
               to="/cart"
-              aria-label="Cart"
+              aria-label={`Cart (${totalCartCount} ${totalCartCount === 1 ? 'item' : 'items'})`}
               className={`hidden md:flex w-9 h-9 sm:w-10 sm:h-10 rounded-full border border-[#E7DFD5] bg-white items-center justify-center text-[#2B231D] hover:bg-[#FCEEE2] hover:border-[#BD6024]/40 transition relative shadow-2xs ${
                 cartAnimating ? 'animate-cart-bump border-[#BD6024] text-[#BD6024]' : ''
               }`}
@@ -291,7 +291,7 @@ export function Layout() {
                   onChange={e => setSearchQuery(e.target.value)}
                   className="w-full bg-[#FAF7F2] border border-[#E7DFD5] rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#BD6024]"
                 />
-                <span className="absolute left-3 top-3 text-[#82756A] text-xs">🔍</span>
+                <span aria-hidden="true" className="absolute left-3 top-3 text-[#82756A] text-xs">🔍</span>
               </div>
               <button
                 type="submit"
@@ -374,6 +374,7 @@ export function Layout() {
         {/* Wishlist */}
         <Link
           to="/wishlist"
+          aria-label={`Wishlist (${totalWishCount} ${totalWishCount === 1 ? 'item' : 'items'})`}
           className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl relative transition ${
             isActive('/wishlist') ? 'text-[#BD6024]' : 'text-[#82756A] hover:text-[#2B231D]'
           }`}
@@ -392,7 +393,7 @@ export function Layout() {
         {/* Cart */}
         <Link
           to="/cart"
-          aria-label="Cart"
+          aria-label={`Cart (${totalCartCount} ${totalCartCount === 1 ? 'item' : 'items'})`}
           className={`flex flex-col items-center justify-center py-1 px-3 rounded-xl relative transition ${
             isActive('/cart') ? 'text-[#BD6024]' : 'text-[#82756A] hover:text-[#2B231D]'
           } ${cartAnimating ? 'animate-cart-bump' : ''}`}
