@@ -1082,6 +1082,7 @@ export default function Admin() {
                 value={searchQuery}
                 onChange={e => setSearchQuery(e.target.value)}
                 placeholder="Search by name, ID, material, or style..."
+                aria-label="Search products by name, ID, material, or style"
                 className="w-full px-3.5 py-2.5 pr-9 rounded-xl bg-white border border-[#EFE8DC] text-xs sm:text-sm text-[#2B231D] placeholder:text-[#A39589] focus:outline-none focus:ring-2 focus:ring-[#BD6024]/30"
               />
               {searchQuery && (
@@ -1290,6 +1291,7 @@ export default function Admin() {
                                 disabled={!isLive || isBusy || liveItemStock <= 0}
                                 onClick={() => handleQuickStockDelta(item, -1)}
                                 title="Decrease stock by 1"
+                                aria-label={`Decrease stock for ${item.name}`}
                                 className="w-7 h-7 rounded-lg bg-[#FAF7F2] border border-[#EFE8DC] hover:border-[#BD6024] disabled:opacity-40 text-xs font-bold text-[#2B231D]"
                               >
                                 -
@@ -1331,6 +1333,7 @@ export default function Admin() {
                                 disabled={!isLive || isBusy}
                                 onClick={() => handleQuickStockDelta(item, 1)}
                                 title="Increase stock by 1"
+                                aria-label={`Increase stock for ${item.name}`}
                                 className="w-7 h-7 rounded-lg bg-[#FAF7F2] border border-[#EFE8DC] hover:border-[#BD6024] disabled:opacity-40 text-xs font-bold text-[#2B231D]"
                               >
                                 +
@@ -1496,6 +1499,7 @@ export default function Admin() {
                             type="button"
                             disabled={!isLive || isBusy || liveItemStock <= 0}
                             onClick={() => handleQuickStockDelta(item, -1)}
+                            aria-label={`Decrease stock for ${item.name}`}
                             className="w-7 h-7 rounded-lg bg-[#FAF7F2] border border-[#EFE8DC] text-xs font-bold disabled:opacity-40"
                           >
                             -
@@ -1530,6 +1534,7 @@ export default function Admin() {
                             type="button"
                             disabled={!isLive || isBusy}
                             onClick={() => handleQuickStockDelta(item, 1)}
+                            aria-label={`Increase stock for ${item.name}`}
                             className="w-7 h-7 rounded-lg bg-[#FAF7F2] border border-[#EFE8DC] text-xs font-bold disabled:opacity-40"
                           >
                             +

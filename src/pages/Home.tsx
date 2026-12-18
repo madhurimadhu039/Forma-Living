@@ -382,7 +382,8 @@ export default function Home() {
                       <button
                         type="button"
                         onClick={() => toggleWish(product.id)}
-                        aria-label={`Add ${product.name} to wishlist`}
+                        aria-label={inWish ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
+                        aria-pressed={inWish}
                         className={`w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition shrink-0 ${
                           inWish
                             ? 'bg-[#FCEEE2] text-[#BD6024]'

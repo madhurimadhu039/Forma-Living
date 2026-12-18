@@ -311,6 +311,7 @@ export default function Footer() {
                     type="email"
                     required
                     placeholder="Enter email address"
+                    aria-label="Enter email address for newsletter"
                     value={newsletterEmail}
                     onChange={e => {
                       setNewsletterEmail(e.target.value)

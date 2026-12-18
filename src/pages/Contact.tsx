@@ -224,7 +224,11 @@ export default function Contact() {
 
                 {/* Error Banner */}
                 {errorMsg && (
-                  <div className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2">
+                  <div
+                    role="alert"
+                    aria-live="polite"
+                    className="p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-start gap-2"
+                  >
                     <span className="font-bold text-red-600 mt-0.5">⚠️</span>
                     <span className="leading-snug">{errorMsg}</span>
                   </div>
@@ -232,8 +236,9 @@ export default function Contact() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4">
                   <div>
-                    <label className="block text-xs font-semibold text-[#6E6359] mb-1">Your Full Name</label>
+                    <label htmlFor="contact-name" className="block text-xs font-semibold text-[#6E6359] mb-1">Your Full Name</label>
                     <input
+                      id="contact-name"
                       type="text"
                       required
                       maxLength={100}
@@ -245,8 +250,9 @@ export default function Contact() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-semibold text-[#6E6359] mb-1">Email Address</label>
+                    <label htmlFor="contact-email" className="block text-xs font-semibold text-[#6E6359] mb-1">Email Address</label>
                     <input
+                      id="contact-email"
                       type="email"
                       required
                       maxLength={120}
@@ -260,8 +266,9 @@ export default function Contact() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold text-[#6E6359] mb-1">Inquiry Purpose</label>
+                  <label htmlFor="contact-subject" className="block text-xs font-semibold text-[#6E6359] mb-1">Inquiry Purpose</label>
                   <select
+                    id="contact-subject"
                     value={form.subject}
                     disabled={submitting}
                     onChange={e => setForm({ ...form, subject: e.target.value })}
@@ -277,12 +284,13 @@ export default function Contact() {
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <label className="block text-xs font-semibold text-[#6E6359]">Your Message</label>
+                    <label htmlFor="contact-message" className="block text-xs font-semibold text-[#6E6359]">Your Message</label>
                     <span className="text-[11px] text-[#82756A]">
                       {form.message.length}/2000
                     </span>
                   </div>
                   <textarea
+                    id="contact-message"
                     rows={4}
                     required
                     maxLength={2000}

@@ -593,9 +593,10 @@ export default function Login() {
             <form onSubmit={submit} className="space-y-4">
               {mode === 'up' && (
                 <div>
-                  <label className="block text-xs font-semibold text-[#6E6359] mb-1.5">Full Name</label>
+                  <label htmlFor="login-name" className="block text-xs font-semibold text-[#6E6359] mb-1.5">Full Name</label>
                   <div className="relative">
                     <input
+                      id="login-name"
                       className="w-full bg-[#FAF7F2] border border-[#EFE8DC] rounded-xl pl-9 pr-4 py-2.5 sm:py-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#BD6024]"
                       type="text"
                       required
@@ -609,9 +610,10 @@ export default function Login() {
               )}
 
               <div>
-                <label className="block text-xs font-semibold text-[#6E6359] mb-1.5">Email Address</label>
+                <label htmlFor="login-email" className="block text-xs font-semibold text-[#6E6359] mb-1.5">Email Address</label>
                 <div className="relative">
                   <input
+                    id="login-email"
                     className="w-full bg-[#FAF7F2] border border-[#EFE8DC] rounded-xl pl-9 pr-4 py-2.5 sm:py-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#BD6024]"
                     type="email"
                     required
@@ -625,7 +627,7 @@ export default function Login() {
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="block text-xs font-semibold text-[#6E6359]">Password</label>
+                  <label htmlFor="login-password" className="block text-xs font-semibold text-[#6E6359]">Password</label>
                   {mode === 'in' && (
                     <button
                       type="button"
@@ -638,6 +640,7 @@ export default function Login() {
                 </div>
                 <div className="relative">
                   <input
+                    id="login-password"
                     className="w-full bg-[#FAF7F2] border border-[#EFE8DC] rounded-xl pl-9 pr-10 py-2.5 sm:py-3 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#BD6024]"
                     type={showPw ? 'text' : 'password'}
                     required
@@ -650,8 +653,9 @@ export default function Login() {
                   <button
                     type="button"
                     onClick={() => setShowPw(!showPw)}
-                    className="absolute right-3 top-3 text-[11px] text-[#82756A] hover:text-[#2B231D]"
-                    tabIndex={-1}
+                    aria-label={showPw ? 'Hide password' : 'Show password'}
+                    aria-pressed={showPw}
+                    className="absolute right-3 top-3 text-[11px] text-[#82756A] hover:text-[#2B231D] focus:outline-none focus:ring-1 focus:ring-[#BD6024] rounded px-1"
                   >
                     {showPw ? 'Hide' : 'Show'}
                   </button>

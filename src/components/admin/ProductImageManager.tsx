@@ -280,6 +280,7 @@ export default function ProductImageManager({
                       onClick={() => handleMove(idx, -1)}
                       disabled={disabled || idx === 0}
                       title="Move earlier"
+                      aria-label="Move image earlier in gallery"
                       className="px-2 py-1 rounded-lg bg-white border border-[#EFE8DC] hover:border-[#BD6024] disabled:opacity-40 text-xs text-[#2B231D]"
                     >
                       &larr;
@@ -289,6 +290,7 @@ export default function ProductImageManager({
                       onClick={() => handleMove(idx, 1)}
                       disabled={disabled || idx === entries.length - 1}
                       title="Move later"
+                      aria-label="Move image later in gallery"
                       className="px-2 py-1 rounded-lg bg-white border border-[#EFE8DC] hover:border-[#BD6024] disabled:opacity-40 text-xs text-[#2B231D]"
                     >
                       &rarr;

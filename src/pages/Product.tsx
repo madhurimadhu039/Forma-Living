@@ -244,8 +244,10 @@ export default function ProductPage() {
             </button>
 
             <button
+              type="button"
               onClick={() => toggleWish(p.id)}
-              aria-label="Wishlist"
+              aria-label={inWish ? `Remove ${p.name} from wishlist` : `Add ${p.name} to wishlist`}
+              aria-pressed={inWish}
               className={`w-12 h-12 sm:w-14 sm:h-14 rounded-xl sm:rounded-2xl border flex items-center justify-center shrink-0 transition ${
                 inWish
                   ? 'border-[#BD6024] bg-[#FCEEE2] text-[#BD6024]'

@@ -121,6 +121,14 @@ export function Layout() {
 
   return (
     <div className="min-h-screen flex flex-col bg-[#FAF7F2] text-[#2B231D] selection:bg-[#F2DFCE] selection:text-[#BD6024]">
+      {/* Skip to Main Content Link for Keyboard / Screen Reader Accessibility */}
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-4 focus:py-2 focus:bg-[#BD6024] focus:text-white focus:rounded-lg focus:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#2B231D] text-xs font-semibold"
+      >
+        Skip to main content
+      </a>
+
       {/* Top Header */}
       <header className="sticky top-0 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#EFE8DC]/90 transition">
         <div className="mx-auto max-w-6xl px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between gap-2 sm:gap-4">
@@ -278,6 +286,7 @@ export function Layout() {
                   type="text"
                   autoFocus
                   placeholder="Search sofas, tables, lighting..."
+                  aria-label="Search sofas, tables, lighting"
                   value={searchQuery}
                   onChange={e => setSearchQuery(e.target.value)}
                   className="w-full bg-[#FAF7F2] border border-[#E7DFD5] rounded-xl pl-9 pr-3 py-2.5 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#BD6024]"
@@ -304,7 +313,7 @@ export function Layout() {
       </header>
 
       {/* Main Content View with padding-bottom on mobile for bottom bar and iOS home indicator */}
-      <main className="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+      <main id="main-content" tabIndex={-1} className="flex-1 pb-[calc(4.5rem+env(safe-area-inset-bottom,0px))] md:pb-0 outline-none">
         <Suspense fallback={<RouteLoading />}>
           <Outlet />
         </Suspense>

@@ -50,7 +50,8 @@ export function ProductCard({ p }: { p: Product }) {
 
           <button
             type="button"
-            aria-label="Toggle wishlist"
+            aria-label={inWish ? `Remove ${p.name} from wishlist` : `Add ${p.name} to wishlist`}
+            aria-pressed={inWish}
             onClick={() => toggleWish(p.id)}
             className={`w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center transition shrink-0 ${
               inWish
@@ -409,6 +410,8 @@ export default function Shop() {
           {/* Search Input */}
           <div className="relative w-full sm:w-auto sm:min-w-[220px] sm:max-w-xs">
             <input
+              type="text"
+              aria-label="Search products"
               className="w-full bg-[#FAF7F2] border border-[#EFE8DC] rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#BD6024]"
               placeholder="Search by keyword, style..."
               value={sp.get('q') || ''}
@@ -420,6 +423,7 @@ export default function Shop() {
           {/* Sort Dropdown & in-stock toggle */}
           <div className="flex items-center justify-between sm:justify-start gap-2.5 sm:gap-3">
             <select
+              aria-label="Sort products"
               className="bg-[#FAF7F2] border border-[#EFE8DC] rounded-xl px-2.5 sm:px-3 py-2 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-[#BD6024] text-[#2B231D]"
               value={sort}
               onChange={e => set('sort', e.target.value)}
