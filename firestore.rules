@@ -29,8 +29,23 @@ service cloud.firestore {
                     );
       allow delete: if isAdmin();
     }
-    match /carts/{uid} { allow read, write: if owner(uid); }
-    match /wishlists/{uid} { allow read, write: if owner(uid); }
+    match /carts/{uid} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid)
+                            && request.resource.data.keys().hasAll(['lines'])
+                            && request.resource.data.keys().hasOnly(['lines'])
+                            && request.resource.data.lines is list
+                            && request.resource.data.lines.size() <= 200;
+    }
+
+    match /wishlists/{uid} {
+      allow read, delete: if owner(uid);
+      allow create, update: if owner(uid)
+                            && request.resource.data.keys().hasAll(['ids'])
+                            && request.resource.data.keys().hasOnly(['ids'])
+                            && request.resource.data.ids is list
+                            && request.resource.data.ids.size() <= 500;
+    }
     match /addresses/{id} { allow read, update, delete: if signedIn() && resource.data.uid == request.auth.uid; allow create: if signedIn() && request.resource.data.uid == request.auth.uid; }
     match /moodBoards/{id} { allow read, update, delete: if signedIn() && resource.data.uid == request.auth.uid; allow create: if signedIn() && request.resource.data.uid == request.auth.uid; }
     match /reviews/{id} {
